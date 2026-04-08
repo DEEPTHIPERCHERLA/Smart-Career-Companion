@@ -1,0 +1,7 @@
+skill,course_name,platform,level,link
+Database Fundamentals,Database Management Systems,NPTEL,Beginner,https://nptel.ac.in/dbms
+Distributed Computing Systems,Distributed Systems,NPTEL,Intermediate,https://nptel.ac.in/ds
+Cyber Security,Introduction to Cyber Security,Coursera,Beginner,https://coursera.org/cyber
+AI ML,Machine Learning Basics,Coursera,Beginner,https://coursera.org/ml
+Data Science,Data Science with Python,Udemy,Beginner,https://udemy.com/ds
+Programming Skills,Python Programming,Coursera,Beginner,https://coursera.org/python

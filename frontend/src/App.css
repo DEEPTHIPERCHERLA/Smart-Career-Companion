@@ -1,0 +1,12 @@
+.app-container {
+  min-height: 100vh;
+  background: linear-gradient(120deg, #eef2f3, #dbeafe);
+  padding: 30px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.app-title {
+  text-align: center;
+  color: #1e3a8a;
+  margin-bottom: 30px;
+}

@@ -1,0 +1,479 @@
+.results-container {
+  max-width: 1000px;
+  margin: auto;
+  text-align: center;
+  position: relative;   /* ✅ add */
+  min-height: 100vh;    /* ✅ add */
+  z-index: 1;           /* ✅ add */
+}
+
+/* Blurred background image for results page */
+.results-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      120deg,
+      rgba(238, 242, 243, 0.6),
+      rgba(219, 234, 254, 0.6)
+    ),
+    url("./assets/results.jpg") center / cover no-repeat;
+  filter: blur(0px);
+  transform: scale(1);
+  z-index: 0;
+}
+
+.carousel-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.nav-button {
+  font-size: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #1e40af;
+}
+
+.nav-button:disabled {
+  color: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.role-card {
+  background: white;
+  padding: 35px;
+  border-radius: 18px;
+
+  /* 👇 increase width */
+  width: 3500px;
+  max-width: 90vw;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+  text-align: left;
+}
+
+
+/* Ranking highlight */
+.rank-1 {
+  border-left: 6px solid #22c55e;
+}
+.rank-2 {
+  border-left: 6px solid #facc15;
+}
+.rank-3 {
+  border-left: 6px solid #fb7185;
+}
+
+.carousel-indicator {
+  margin-top: 15px;
+  color: #475569;
+}
+.results-container h2,
+.carousel-container,
+.carousel-indicator {
+  position: relative;
+  z-index: 2;
+}
+
+/* Similarity Score Graph */
+.similarity-bar-wrapper {
+  margin: 10px 0 18px;
+}
+
+.similarity-bar {
+  width: 100%;
+  height: 14px;
+  background: #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.similarity-fill {
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    #22c55e,
+    #4ade80
+  );
+  border-radius: 8px;
+  transition: width 0.4s ease;
+}
+
+.response-button {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #1e40af;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal-box {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  width: 500px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.response-list p {
+  margin: 6px 0;
+}
+
+/* Modal Title */
+.modal-title {
+  color: #1e40af;  /* Blue */
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+/* Small description text */
+.modal-subtext {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+/* Technical Skills Heading */
+.section-heading {
+  margin-top: 10px;
+  margin-bottom: 8px;
+  color: #1e3a8a;              /* Dark Blue */
+  text-align: left;
+  font-weight: 700;
+  background: #dbeafe;         /* Light blue background */
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+/* Personality Traits Heading */
+.personality-section {
+  margin-top: 20px;
+  color: #7c3aed;              /* Purple */
+  background: #ede9fe;         /* Light purple background */
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* Left align entire modal content */
+.modal-box {
+  text-align: left;
+}
+
+.job-cards-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* 3 cards per row */
+  gap: 18px;
+  margin-top: 15px;
+}
+
+.job-card {
+  background: linear-gradient(
+    135deg,
+    #eef2ff,
+    #f1f5ff
+  ); /* subtle soft blue tint */
+
+  padding: 14px;
+  border-radius: 12px;
+
+  border-left: 4px solid #1e40af; /* accent strip */
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  min-height: 140px;
+}
+
+.job-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.job-title {
+  margin-bottom: 8px;
+  color: #1e40af;
+  font-size: 16px;
+}
+
+.job-company,
+.job-location {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #334155;
+}
+
+.apply-button {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 6px 12px;
+  background: #1e40af;
+  color: white;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.apply-button:hover {
+  background: #1d4ed8;
+}
+
+/* Hiring Trend Bar Chart */
+
+.trend-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;   /* centers the bars horizontally */
+  gap: 25px;
+  margin-top: 15px;
+}
+
+.trend-bar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.trend-bar {
+  width: 35px;
+  background: #21d34b;
+  border-radius: 6px 6px 0 0;
+  transition: height 0.3s ease;
+}
+
+.trend-bar-container span {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #334155;
+}
+
+.trend-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: #1e293b;
+  margin-bottom: 4px;
+}
+
+.hiring-trend-section {
+  text-align: center;
+  margin-top: 20px;
+}
+.hiring-trend-section h4 {
+  margin-bottom: 15px;
+}
+
+/* Hiring Trend Card */
+.trend-card {
+  background: #9adcdf;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 25px;
+  width: 80%;
+  margin-left: auto;
+  margin-right: auto;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.trend-title {
+  text-align: center;
+  margin-bottom: 15px;
+  font-weight: 600;
+}
+
+.trend-chart {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 25px;
+  margin-top: 10px;
+}
+
+.trend-bar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.trend-bar {
+  width: 35px;
+  background: #22c55e;
+  border-radius: 6px 6px 0 0;
+}
+
+.trend-count {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.trend-week {
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.trend-demand {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 15px;
+}
+
+.learning-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.info-card {
+  background: #88a2f1;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+
+.skills-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tag {
+  background: #afe4fc;
+  color: #0369a1;
+  padding: 6px 12px;
+  border-radius: 14px;
+  font-size: 13px;
+}
+
+.course-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.course-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.course-item a {
+  text-decoration: none;
+  color: #1e40af;
+  font-weight: 600;
+}
+
+.platform {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.good-fit {
+  color: #15803d;
+  font-weight: 600;
+}
+.similarity-bar-wrapper {
+  margin-bottom: 25px;
+}
+.info-card h4 {
+  margin-bottom: 12px;
+  color: #1e3a8a;
+}
+
+.skills-section {
+  background: #f7f597;
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+/* Info icon */
+
+.chart-info {
+  position: relative;
+  margin-left: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  color: #1e40af;
+}
+
+/* Tooltip box */
+
+.chart-tooltip {
+  visibility: hidden;
+  opacity: 0;
+
+  position: absolute;
+  top: 28px;
+  left: -110px;
+
+  width: 280px;
+
+  background: white;
+  
+  border-radius: 12px;
+
+
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+
+  overflow: hidden;
+  transition: opacity 0.25s ease;
+}
+
+/* Show tooltip on hover */
+
+.chart-info:hover .chart-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.tooltip-header {
+  background: #2563eb;
+  color: white;
+
+  text-align: center;
+
+  font-weight: 600;
+  font-size: 14px;
+
+  padding: 10px;
+}
+
+/* Content */
+
+.tooltip-content {
+  padding: 14px;
+  font-size: 13px;
+  color: #334155;
+  line-height: 1.5;
+}
+
+.tooltip-content p {
+  margin-bottom: 8px;
+}
